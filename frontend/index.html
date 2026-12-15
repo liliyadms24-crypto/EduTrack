@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EduTrack — Smart Study Planner bosh sahifasi">
+    <title>EduTrack — Home</title>
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <button class="sidebar-logo" type="button" aria-label="EduTrack bosh sahifa">
+          <span class="logo-mark">E</span>
+        </button>
+
+        <nav class="sidebar-nav" aria-label="Asosiy navigatsiya">
+          <button class="nav-icon active" type="button" data-page="home" title="Bosh sahifa" aria-label="Bosh sahifa">
+            <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V21h-6v-6H9v6H3Z"/></svg>
+          </button>
+          <button class="nav-icon" type="button" data-page="analytics" title="Tahlillar" aria-label="Tahlillar">
+            <svg viewBox="0 0 24 24"><path d="M4 20V10h4v10Zm6 0V4h4v16Zm6 0v-7h4v7Z"/></svg>
+          </button>
+          <button class="nav-icon" type="button" data-page="lessons" title="Darslar" aria-label="Darslar">
+            <svg viewBox="0 0 24 24"><path d="m3 6 9-3 9 3-9 3Zm3 3.2 6 2 6-2V15c-3.6 2.7-8.4 2.7-12 0Z"/></svg>
+          </button>
+          <button class="nav-icon" type="button" data-page="tasks" title="Topshiriqlar" aria-label="Topshiriqlar">
+            <svg viewBox="0 0 24 24"><path d="M5 3h14v18H5Zm3 5h8M8 12h8M8 16h5"/></svg>
+          </button>
+          <button class="nav-icon" type="button" data-page="calendar" title="Jadval" aria-label="Jadval">
+            <svg viewBox="0 0 24 24"><path d="M4 5h16v15H4Zm0 4h16M8 3v4m8-4v4"/></svg>
+          </button>
+        </nav>
+
+        <div class="profile-menu-wrapper">
+          <button class="profile-avatar" id="profileButton" type="button" aria-label="Profil menyusi" aria-haspopup="menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.5"></circle>
+              <path d="M5.5 20c.7-3.8 3-5.7 6.5-5.7s5.8 1.9 6.5 5.7"></path>
+            </svg>
+          </button>
+
+          <div class="profile-menu" id="profileMenu" role="menu" aria-label="Profil menyusi" hidden>
+            <div class="profile-menu-header">
+              <div class="profile-menu-avatar">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="8" r="3.5"></circle>
+                  <path d="M5.5 20c.7-3.8 3-5.7 6.5-5.7s5.8 1.9 6.5 5.7"></path>
+                </svg>
+              </div>
+              <div>
+                <strong>Aziza Karimova</strong>
+                <span>aziza@example.com</span>
+              </div>
+            </div>
+            <button type="button" role="menuitem" data-profile-action="profile">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M5.5 20c.7-3.8 3-5.7 6.5-5.7s5.8 1.9 6.5 5.7"></path></svg>
+              <span>Profilga o'tish</span>
+            </button>
+            <button type="button" role="menuitem" data-profile-action="settings">
+              <svg viewBox="0 0 24 24"><path d="M4 7h10m4 0h2M4 17h2m4 0h10M14 7a3 3 0 1 1 6 0 3 3 0 0 1-6 0ZM6 17a3 3 0 1 1 6 0 3 3 0 0 1-6 0Z"></path></svg>
+              <span>Sozlamalar</span>
+            </button>
+            <button type="button" role="menuitem" data-profile-action="help">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.8 9a2.3 2.3 0 1 1 3 2.2c-.8.3-.8 1.1-.8 1.8m0 3h.01"></path></svg>
+              <span>Yordam markazi</span>
+            </button>
+            <div class="profile-menu-divider"></div>
+            <button class="logout-action" type="button" role="menuitem" data-profile-action="logout">
+              <svg viewBox="0 0 24 24"><path d="M10 4H5v16h5m4-12 4 4-4 4m4-4H9"></path></svg>
+              <span>Profildan chiqish</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="dashboard">
+        <header class="topbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+            <input id="dashboardSearch" type="search" placeholder="Dars, vazifa yoki imkoniyat qidirish..." aria-label="Qidirish">
+          </div>
+          <div class="topbar-actions">
+            <button class="theme-toggle" id="themeToggle" type="button" title="Rejimni almashtirish" aria-label="Kechki rejim">
+              <svg class="sun-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg>
+              <svg class="moon-icon" viewBox="0 0 24 24"><path d="M20 15.5A8 8 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></svg>
+            </button>
+            <button class="language-button" id="languageButton" type="button" aria-label="Tilni almashtirish" title="Tilni almashtirish">🇺🇿 <span>Uz</span></button>
+            <button class="top-icon" type="button" title="Bildirishnomalar" aria-label="Bildirishnomalar">
+              <svg viewBox="0 0 24 24"><path d="M6 17h12l-1.5-2V10a4.5 4.5 0 0 0-9 0v5Zm4 3h4"/></svg>
+              <span class="badge">3</span>
+            </button>
+            <button class="top-icon" type="button" title="Xabarlar" aria-label="Xabarlar">
+              <svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 3Z"/><path d="M8 9h8M8 13h5"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="dashboard-content">
+          <section class="page-view active-view" id="homePage">
+          <div class="page-heading">
+            <div>
+              <p class="date-label">Dushanba, 15-dekabr</p>
+              <h1>Good morning, Aziza! <span>👋</span></h1>
+            </div>
+            <button class="period-button" type="button">Hafta <span>⌄</span></button>
+          </div>
+
+          <section class="welcome-banner">
+            <div class="welcome-copy">
+              <span class="welcome-label">Kunlik maqsad</span>
+              <h2>O'rganishda davom eting!</h2>
+              <p>Bugungi 3 soatlik o'qish maqsadingizni bajarish uchun atigi 45 daqiqa qoldi.</p>
+              <button type="button" id="continueButton">O'qishni davom ettirish <span>→</span></button>
+            </div>
+            <div class="welcome-progress">
+              <div class="banner-ring"><strong>75%</strong></div>
+              <span>2 soat 15 daqiqa</span>
+            </div>
+          </section>
+
+          <section class="stats-row" aria-label="Umumiy o'quv statistikasi">
+            <article class="stat-card">
+              <div class="stat-icon purple">▦</div>
+              <div><span>Jami topshiriqlar</span><strong>42</strong><small class="positive">↑ 12% bu oy</small></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon peach">◷</div>
+              <div><span>O'quv vaqti</span><strong>18.5h</strong><small class="positive">↑ 8% bu oy</small></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon cyan">✓</div>
+              <div><span>Tugatilgan</span><strong>86%</strong><small class="positive">↑ 5% bu oy</small></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon blue">♨</div>
+              <div><span>O'rganish seriyasi</span><strong>7 kun</strong><small>Eng yaxshi: 12 kun</small></div>
+            </article>
+          </section>
+
+          <div class="home-grid">
+            <section class="card progress-card">
+              <div class="card-heading">
+                <div>
+                  <h2>Your Progress</h2>
+                  <p>Haftalik o'rganish ko'rsatkichlari</p>
+                </div>
+                <button class="period-button" type="button">March 23 <span>⌄</span></button>
+              </div>
+
+              <div class="progress-summary">
+                <div><strong>68%</strong><span>Umumiy progress</span></div>
+                <div><strong>12.5h</strong><span>Jami vaqt</span></div>
+                <div><strong>18</strong><span>Tugatilgan</span></div>
+              </div>
+
+              <div class="chart-area">
+                <div class="y-labels"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+                <div class="chart">
+                  <div class="grid-line l1"></div><div class="grid-line l2"></div>
+                  <div class="grid-line l3"></div><div class="grid-line l4"></div><div class="grid-line l5"></div>
+                  <svg class="area-chart" viewBox="0 0 600 200" preserveAspectRatio="none" aria-label="Haftalik progress grafigi">
+                    <defs>
+                      <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#7770f6" stop-opacity=".42"/>
+                        <stop offset="100%" stop-color="#7770f6" stop-opacity=".05"/>
+                      </linearGradient>
+                    </defs>
+                    <path class="chart-fill" d="M0 150 C38 135 58 105 95 112 C132 118 150 158 190 145 C230 132 248 116 285 112 C320 108 344 78 382 94 C420 110 438 128 470 122 C510 116 530 62 566 76 C582 82 592 72 600 68 L600 200 L0 200 Z"/>
+                    <path class="chart-line" d="M0 150 C38 135 58 105 95 112 C132 118 150 158 190 145 C230 132 248 116 285 112 C320 108 344 78 382 94 C420 110 438 128 470 122 C510 116 530 62 566 76 C582 82 592 72 600 68"/>
+                  </svg>
+                  <div class="x-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card upcoming-card">
+              <div class="card-heading">
+                <div><h2>Upcoming Tasks</h2><p>Keyingi topshiriqlar</p></div>
+                <button class="text-button" type="button">View all</button>
+              </div>
+              <div class="task-list">
+                <article class="task-item">
+                  <div class="task-date"><strong>16</strong><span>DEC</span></div>
+                  <div class="task-info"><span class="task-tag math">Matematika</span><h3>Algebra topshiriqlari</h3><p>18:00 · 45 daqiqa</p></div>
+                  <button type="button" aria-label="Vazifa detali">›</button>
+                </article>
+                <article class="task-item">
+                  <div class="task-date"><strong>17</strong><span>DEC</span></div>
+                  <div class="task-info"><span class="task-tag english">Ingliz tili</span><h3>Grammar mashqlari</h3><p>19:00 · 30 daqiqa</p></div>
+                  <button type="button" aria-label="Vazifa detali">›</button>
+                </article>
+                <article class="task-item">
+                  <div class="task-date"><strong>18</strong><span>DEC</span></div>
+                  <div class="task-info"><span class="task-tag physics">Fizika</span><h3>Mexanika nazariyasi</h3><p>20:15 · 60 daqiqa</p></div>
+                  <button type="button" aria-label="Vazifa detali">›</button>
+                </article>
+              </div>
+            </section>
+
+            <section class="card opportunities-card">
+              <div class="card-heading">
+                <div><h2>Recommended Opportunities</h2><p>Sizga mos tavsiyalar</p></div>
+                <button class="text-button" type="button">Explore</button>
+              </div>
+              <div class="opportunity-list">
+                <article>
+                  <div class="opportunity-icon purple">⌁</div>
+                  <div><h3>Frontend Development Bootcamp</h3><p>Onlayn · 8 hafta · Boshlang'ich</p></div>
+                  <span>NEW</span>
+                </article>
+                <article>
+                  <div class="opportunity-icon peach">★</div>
+                  <div><h3>Yoshlar IT stipendiya dasturi</h3><p>Ariza: 25 dekabr · 100% bepul</p></div>
+                  <span>HOT</span>
+                </article>
+                <article>
+                  <div class="opportunity-icon cyan">◆</div>
+                  <div><h3>AI & Data Science Challenge</h3><p>Jamoaviy tanlov · 3 bosqich</p></div>
+                  <span>NEW</span>
+                </article>
+              </div>
+            </section>
+
+            <section class="card quick-card">
+              <div class="card-heading"><div><h2>Quick Access</h2><p>Tezkor harakatlar</p></div></div>
+              <div class="quick-grid">
+                <button type="button"><span class="quick-icon purple">＋</span><strong>Yangi topshiriq</strong></button>
+                <button type="button"><span class="quick-icon peach">◫</span><strong>Yangi fan</strong></button>
+                <button type="button"><span class="quick-icon cyan">◷</span><strong>Vaqtni boshlash</strong></button>
+                <button type="button"><span class="quick-icon blue">▤</span><strong>Jadval</strong></button>
+              </div>
+            </section>
+
+            <section class="card activity-card">
+              <div class="card-heading">
+                <div><h2>Recent Activity</h2><p>Oxirgi harakatlar</p></div>
+                <button class="text-button" type="button">View all</button>
+              </div>
+              <div class="activity-list">
+                <article><span class="activity-icon completed">✓</span><div><strong>Algebra mashqlari yakunlandi</strong><p>Matematika · 45 daqiqa oldin</p></div></article>
+                <article><span class="activity-icon study">▥</span><div><strong>Fizika darsi o'rganildi</strong><p>Mexanika · 2 soat oldin</p></div></article>
+                <article><span class="activity-icon saved">★</span><div><strong>Yangi imkoniyat saqlandi</strong><p>Frontend Bootcamp · Kecha</p></div></article>
+              </div>
+            </section>
+          </div>
+          </section>
+
+          <section class="page-view" id="analyticsPage">
+            <div class="page-heading">
+              <div>
+                <p class="date-label">O'quv ma'lumotlari</p>
+                <h1>Study Analytics</h1>
+              </div>
+              <button class="period-button" type="button">March 23 <span>⌄</span></button>
+            </div>
+
+            <div class="analytics-grid">
+              <section class="card analytics-progress-card">
+                <div class="card-heading">
+                  <div><h2>O'quv progressi</h2><p>Haftalik o'rganish ma'lumotlari</p></div>
+                </div>
+                <div class="metric-row">
+                  <article class="metric"><div class="metric-icon purple">▦</div><div><span>TOPSHIRIQLAR</span><strong>42</strong></div></article>
+                  <article class="metric"><div class="metric-icon peach">◷</div><div><span>O'RGANISH SOATI</span><strong>18.5</strong></div></article>
+                  <article class="metric"><div class="metric-icon blue">✓</div><div><span>BAJARILGAN</span><strong>86%</strong></div></article>
+                  <article class="metric"><div class="metric-icon cyan">♨</div><div><span>YANGI FANLAR</span><strong>6</strong></div></article>
+                </div>
+                <div class="chart-area">
+                  <div class="y-labels"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+                  <div class="chart">
+                    <div class="grid-line l1"></div><div class="grid-line l2"></div>
+                    <div class="grid-line l3"></div><div class="grid-line l4"></div><div class="grid-line l5"></div>
+                    <svg class="area-chart" viewBox="0 0 600 200" preserveAspectRatio="none" aria-label="O'quv progress grafigi">
+                      <defs><linearGradient id="analyticsFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7770f6" stop-opacity=".42"/><stop offset="100%" stop-color="#7770f6" stop-opacity=".05"/></linearGradient></defs>
+                      <path class="chart-fill analytics-chart-fill" d="M0 150 C38 135 58 105 95 112 C132 118 150 158 190 145 C230 132 248 116 285 112 C320 108 344 78 382 94 C420 110 438 128 470 122 C510 116 530 62 566 76 C582 82 592 72 600 68 L600 200 L0 200 Z"/>
+                      <path class="chart-line" d="M0 150 C38 135 58 105 95 112 C132 118 150 158 190 145 C230 132 248 116 285 112 C320 108 344 78 382 94 C420 110 438 128 470 122 C510 116 530 62 566 76 C582 82 592 72 600 68"/>
+                    </svg>
+                    <div class="x-labels"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>June</span><span>July</span></div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card analytics-side-card">
+                <div class="card-heading"><div><h2>O'quv ko'rsatkichlari</h2><p>Haftalik natija</p></div><strong class="big-score">86 <span>↗</span></strong></div>
+                <div class="bars"><div style="--height:45%"></div><div style="--height:78%"></div><div class="active" style="--height:96%"></div><div style="--height:88%"></div><div style="--height:70%"></div><div style="--height:52%"></div></div>
+                <div class="subjects-table">
+                  <h3>Eng ko'p o'rganilgan fanlar</h3>
+                  <div class="table-row table-head"><span>Fan</span><span>Soat</span></div>
+                  <div class="table-row"><span>Matematika</span><span>5.8</span></div>
+                  <div class="table-row"><span>Ingliz tili</span><span>4.2</span></div>
+                  <div class="table-row"><span>Fizika</span><span>3.7</span></div>
+                  <div class="table-row"><span>Kimyo</span><span>2.9</span></div>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <section class="page-view placeholder-page" id="lessonsPage">
+            <div class="page-heading lessons-heading">
+              <div>
+                <p class="date-label">Joriy kurslar</p>
+                <h1>Darslar</h1>
+              </div>
+              <button class="add-event-button" type="button" id="addLessonButton"><span>＋</span> Yangi dars</button>
+            </div>
+
+            <section class="lessons-summary" aria-label="Darslar statistikasi">
+              <article class="lesson-summary-card">
+                <div class="stat-icon purple">▦</div>
+                <div><span>Jami kurslar</span><strong>4</strong></div>
+              </article>
+              <article class="lesson-summary-card">
+                <div class="stat-icon peach">◷</div>
+                <div><span>Darslar soni</span><strong>32</strong></div>
+              </article>
+              <article class="lesson-summary-card">
+                <div class="stat-icon cyan">✓</div>
+                <div><span>Tugatilgan</span><strong>21</strong></div>
+              </article>
+              <article class="lesson-summary-card">
+                <div class="stat-icon blue">♨</div>
+                <div><span>Umumiy progress</span><strong>68%</strong></div>
+              </article>
+            </section>
+
+            <section class="lesson-toolbar card">
+              <div class="lesson-tabs" role="tablist" aria-label="Darslar holati">
+                <button class="lesson-tab active" type="button" data-lesson-filter="all" role="tab" aria-selected="true">Barcha darslar</button>
+                <button class="lesson-tab" type="button" data-lesson-filter="progress" role="tab" aria-selected="false">Davom etmoqda</button>
+                <button class="lesson-tab" type="button" data-lesson-filter="completed" role="tab" aria-selected="false">Tugatilgan</button>
+              </div>
+              <button class="task-filter-button" type="button">Eng so'nggi <span>⌄</span></button>
+            </section>
+
+            <section class="lesson-grid" aria-label="Kurslar ro'yxati">
+              <article class="lesson-card card" data-lesson-status="progress">
+                <div class="lesson-cover math-cover">
+                  <span class="lesson-cover-icon">∑</span>
+                  <span class="lesson-level">O'rta daraja</span>
+                </div>
+                <div class="lesson-card-body">
+                  <span class="lesson-category math-category">Matematika</span>
+                  <h2>Algebra asoslari</h2>
+                  <p>Tenglamalar, ko‘phadlar va funksiya grafiklari</p>
+                  <div class="lesson-progress-row">
+                    <span>8 / 12 dars</span>
+                    <strong>67%</strong>
+                  </div>
+                  <div class="lesson-progress"><span style="--progress:67%"></span></div>
+                  <div class="lesson-card-footer">
+                    <div class="lesson-meta"><span>◷ 18 soat</span><span>▦ 24 mashq</span></div>
+                    <button type="button" class="lesson-action">Davom ettirish <span>→</span></button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="lesson-card card" data-lesson-status="progress">
+                <div class="lesson-cover english-cover">
+                  <span class="lesson-cover-icon">Aa</span>
+                  <span class="lesson-level">Boshlang‘ich</span>
+                </div>
+                <div class="lesson-card-body">
+                  <span class="lesson-category english-category">Ingliz tili</span>
+                  <h2>Grammar Essentials</h2>
+                  <p>Times, modal fe'llar va gap tuzilmalari</p>
+                  <div class="lesson-progress-row">
+                    <span>6 / 10 dars</span>
+                    <strong>60%</strong>
+                  </div>
+                  <div class="lesson-progress"><span style="--progress:60%"></span></div>
+                  <div class="lesson-card-footer">
+                    <div class="lesson-meta"><span>◷ 15 soat</span><span>▦ 32 mashq</span></div>
+                    <button type="button" class="lesson-action">Davom ettirish <span>→</span></button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="lesson-card card" data-lesson-status="progress">
+                <div class="lesson-cover physics-cover">
+                  <span class="lesson-cover-icon">⚛</span>
+                  <span class="lesson-level">O'rta daraja</span>
+                </div>
+                <div class="lesson-card-body">
+                  <span class="lesson-category physics-category">Fizika</span>
+                  <h2>Mexanika nazariyasi</h2>
+                  <p>Kinematika, dinamika va energiya qonunlari</p>
+                  <div class="lesson-progress-row">
+                    <span>5 / 8 dars</span>
+                    <strong>62%</strong>
+                  </div>
+                  <div class="lesson-progress"><span style="--progress:62%"></span></div>
+                  <div class="lesson-card-footer">
+                    <div class="lesson-meta"><span>◷ 12 soat</span><span>▦ 18 mashq</span></div>
+                    <button type="button" class="lesson-action">Davom ettirish <span>→</span></button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="lesson-card card" data-lesson-status="completed">
+                <div class="lesson-cover chemistry-cover">
+                  <span class="lesson-cover-icon">⚗</span>
+                  <span class="lesson-level">Tugatilgan</span>
+                </div>
+                <div class="lesson-card-body">
+                  <span class="lesson-category chemistry-category">Kimyo</span>
+                  <h2>Umumiy kimyo</h2>
+                  <p>Atom tuzilishi, elementlar va kimyoviy bog‘lanish</p>
+                  <div class="lesson-progress-row">
+                    <span>6 / 6 dars</span>
+                    <strong>100%</strong>
+                  </div>
+                  <div class="lesson-progress completed-progress"><span style="--progress:100%"></span></div>
+                  <div class="lesson-card-footer">
+                    <div class="lesson-meta"><span>◷ 10 soat</span><span>▦ 20 mashq</span></div>
+                    <button type="button" class="lesson-action review-action">Takrorlash <span>↻</span></button>
+                  </div>
+                </div>
+              </article>
+            </section>
+          </section>
+          <section class="page-view placeholder-page" id="tasksPage">
+            <div class="page-heading tasks-heading">
+              <div>
+                <p class="date-label">Barcha topshiriqlar</p>
+                <h1>Topshiriqlar</h1>
+              </div>
+              <button class="add-event-button" type="button" id="addTaskButton"><span>＋</span> Yangi topshiriq</button>
+            </div>
+
+            <section class="tasks-summary" aria-label="Topshiriqlar statistikasi">
+              <article class="task-summary-card">
+                <div class="stat-icon purple">▦</div>
+                <div><span>Jami topshiriqlar</span><strong>8</strong></div>
+              </article>
+              <article class="task-summary-card">
+                <div class="stat-icon peach">◷</div>
+                <div><span>Bajarilmagan</span><strong>5</strong></div>
+              </article>
+              <article class="task-summary-card">
+                <div class="stat-icon cyan">✓</div>
+                <div><span>Tugatilgan</span><strong>3</strong></div>
+              </article>
+            </section>
+
+            <section class="task-workspace">
+              <div class="task-toolbar card">
+                <div class="task-tabs" role="tablist" aria-label="Topshiriqlar holati">
+                  <button class="task-tab active" type="button" data-task-filter="active" role="tab" aria-selected="true">Faol <span>5</span></button>
+                  <button class="task-tab" type="button" data-task-filter="completed" role="tab" aria-selected="false">Tugatilgan <span>3</span></button>
+                  <button class="task-tab" type="button" data-task-filter="all" role="tab" aria-selected="false">Barcha topshiriqlar <span>8</span></button>
+                </div>
+                <button class="task-filter-button" type="button" id="taskFilterButton">Hammasi <span>⌄</span></button>
+              </div>
+
+              <div class="task-table card" id="taskTable">
+                <div class="task-table-head">
+                  <span>Topshiriq</span>
+                  <span>Fan</span>
+                  <span>Muddati</span>
+                  <span>Holati</span>
+                </div>
+
+                <article class="task-row" data-status="active">
+                  <div class="task-name">
+                    <button class="task-check" type="button" aria-label="Topshiriqni tugatish"></button>
+                    <div><strong>Algebra mashqlari</strong><small>10-savol, tenglamalar mavzusi</small></div>
+                  </div>
+                  <span class="subject-badge math">Matematika</span>
+                  <div class="task-deadline"><strong>15 dekabr</strong><small>18:00</small></div>
+                  <span class="status-badge pending">Bajarilmoqda</span>
+                </article>
+
+                <article class="task-row" data-status="active">
+                  <div class="task-name">
+                    <button class="task-check" type="button" aria-label="Topshiriqni tugatish"></button>
+                    <div><strong>Grammar mashqlari</strong><small>Present Perfect va qiyosiy gaplar</small></div>
+                  </div>
+                  <span class="subject-badge english">Ingliz tili</span>
+                  <div class="task-deadline"><strong>16 dekabr</strong><small>19:00</small></div>
+                  <span class="status-badge pending">Bajarilmoqda</span>
+                </article>
+
+                <article class="task-row" data-status="active">
+                  <div class="task-name">
+                    <button class="task-check" type="button" aria-label="Topshiriqni tugatish"></button>
+                    <div><strong>Mexanika nazariyasi</strong><small>Newton qonunlari bo‘yicha konspekt</small></div>
+                  </div>
+                  <span class="subject-badge physics">Fizika</span>
+                  <div class="task-deadline urgent"><strong>17 dekabr</strong><small>20:15</small></div>
+                  <span class="status-badge urgent-status">Muddati yaqin</span>
+                </article>
+
+                <article class="task-row" data-status="active">
+                  <div class="task-name">
+                    <button class="task-check" type="button" aria-label="Topshiriqni tugatish"></button>
+                    <div><strong>Kimyoviy reaksiyalar</strong><small>Oksidlanish va qaytarilish misollari</small></div>
+                  </div>
+                  <span class="subject-badge chemistry">Kimyo</span>
+                  <div class="task-deadline"><strong>18 dekabr</strong><small>16:00</small></div>
+                  <span class="status-badge pending">Bajarilmoqda</span>
+                </article>
+
+                <article class="task-row" data-status="active">
+                  <div class="task-name">
+                    <button class="task-check" type="button" aria-label="Topshiriqni tugatish"></button>
+                    <div><strong>HTML va CSS loyiha</strong><small>Shaxsiy portfel sahifasini yakunlash</small></div>
+                  </div>
+                  <span class="subject-badge it">Informatika</span>
+                  <div class="task-deadline"><strong>20 dekabr</strong><small>21:00</small></div>
+                  <span class="status-badge pending">Bajarilmoqda</span>
+                </article>
+
+                <article class="task-row completed-row" data-status="completed">
+                  <div class="task-name">
+                    <button class="task-check checked" type="button" aria-label="Topshiriq bajarilgan" aria-pressed="true">✓</button>
+                    <div><strong>Geometriya topshirig‘i</strong><small>Uchburchaklar va ko‘pburchaklar</small></div>
+                  </div>
+                  <span class="subject-badge math">Matematika</span>
+                  <div class="task-deadline"><strong>12 dekabr</strong><small>Tugatilgan</small></div>
+                  <span class="status-badge completed-status">Tugatilgan</span>
+                </article>
+
+                <article class="task-row completed-row" data-status="completed">
+                  <div class="task-name">
+                    <button class="task-check checked" type="button" aria-label="Topshiriq bajarilgan" aria-pressed="true">✓</button>
+                    <div><strong>Reading Passage 3</strong><small>IELTS reading mashqi</small></div>
+                  </div>
+                  <span class="subject-badge english">Ingliz tili</span>
+                  <div class="task-deadline"><strong>13 dekabr</strong><small>Tugatilgan</small></div>
+                  <span class="status-badge completed-status">Tugatilgan</span>
+                </article>
+
+                <article class="task-row completed-row" data-status="completed">
+                  <div class="task-name">
+                    <button class="task-check checked" type="button" aria-label="Topshiriq bajarilgan" aria-pressed="true">✓</button>
+                    <div><strong>Fizika laboratoriyasi</strong><small>Laboratoriya hisoboti va xulosalar</small></div>
+                  </div>
+                  <span class="subject-badge physics">Fizika</span>
+                  <div class="task-deadline"><strong>14 dekabr</strong><small>Tugatilgan</small></div>
+                  <span class="status-badge completed-status">Tugatilgan</span>
+                </article>
+              </div>
+            </section>
+          </section>
+          <section class="page-view placeholder-page" id="calendarPage">
+            <div class="page-heading calendar-heading">
+              <div>
+                <p class="date-label">15-21 dekabr, 2026</p>
+                <h1>Jadval</h1>
+              </div>
+              <div class="calendar-actions">
+                <button class="calendar-nav-button" type="button" id="previousWeek" aria-label="Oldingi hafta">‹</button>
+                <button class="today-button" type="button" id="todayButton">Bugun</button>
+                <button class="calendar-nav-button" type="button" id="nextWeek" aria-label="Keyingi hafta">›</button>
+                <button class="add-event-button" type="button" id="addEventButton"><span>＋</span> Yangi</button>
+              </div>
+            </div>
+
+            <section class="schedule-card card" aria-label="Haftalik dars va topshiriqlar jadvali">
+              <div class="schedule-toolbar">
+                <div class="schedule-tabs" role="tablist" aria-label="Jadval ko'rinishi">
+                  <button class="schedule-tab active" type="button" role="tab" aria-selected="true">Hafta</button>
+                  <button class="schedule-tab" type="button" role="tab" aria-selected="false">Oy</button>
+                </div>
+                <div class="schedule-legend">
+                  <span><i class="legend-dot lesson"></i>Dars</span>
+                  <span><i class="legend-dot task"></i>Topshiriq</span>
+                  <span><i class="legend-dot exam"></i>Imtihon</span>
+                </div>
+              </div>
+
+              <div class="week-grid" id="weekGrid">
+                <div class="time-gutter">
+                  <div class="timezone">UZT</div>
+                  <div class="time-label">09:00</div>
+                  <div class="time-label">10:00</div>
+                  <div class="time-label">11:00</div>
+                  <div class="time-label">12:00</div>
+                  <div class="time-label">13:00</div>
+                  <div class="time-label">14:00</div>
+                  <div class="time-label">15:00</div>
+                </div>
+
+                <div class="day-column">
+                  <div class="day-heading"><span>Dush</span><strong>15</strong></div>
+                  <div class="day-timeline">
+                    <div class="timeline-line"></div>
+                    <article class="schedule-event lesson-event" style="--start:1; --span:2">
+                      <strong>Matematika</strong><span>09:00 - 10:30</span>
+                    </article>
+                    <article class="schedule-event task-event" style="--start:5; --span:1">
+                      <strong>Ingliz tili vazifa</strong><span>13:00 - 14:00</span>
+                    </article>
+                  </div>
+                </div>
+
+                <div class="day-column today-column">
+                  <div class="day-heading"><span>Sesh</span><strong>16</strong></div>
+                  <div class="day-timeline">
+                    <div class="timeline-line"></div>
+                    <article class="schedule-event lesson-event" style="--start:2; --span:2">
+                      <strong>Fizika</strong><span>10:00 - 11:30</span>
+                    </article>
+                    <article class="schedule-event exam-event" style="--start:5; --span:2">
+                      <strong>Matematika testi</strong><span>13:00 - 14:30</span>
+                    </article>
+                  </div>
+                </div>
+
+                <div class="day-column">
+                  <div class="day-heading"><span>Chor</span><strong>17</strong></div>
+                  <div class="day-timeline">
+                    <div class="timeline-line"></div>
+                    <article class="schedule-event task-event" style="--start:1; --span:1">
+                      <strong>Algebra mashqlari</strong><span>09:00 - 10:00</span>
+                    </article>
+                    <article class="schedule-event lesson-event" style="--start:4; --span:2">
+                      <strong>Ingliz tili</strong><span>12:00 - 13:30</span>
+                    </article>
+                  </div>
+                </div>
+
+                <div class="day-column">
+                  <div class="day-heading"><span>Pays</span><strong>18</strong></div>
+                  <div class="day-timeline">
+                    <div class="timeline-line"></div>
+                    <article class="schedule-event lesson-event" style="--start:3; --span:2">
+                      <strong>Kimyo</strong><span>11:00 - 12:30</span>
+                    </article>
+                    <article class="schedule-event task-event" style="--start:6; --span:1">
+                      <strong>Laboratoriya hisobi</strong><span>14:00 - 15:00</span>
+                    </article>
+                  </div>
+                </div>
+
+                <div class="day-column">
+                  <div class="day-heading"><span>Juma</span><strong>19</strong></div>
+                  <div class="day-timeline">
+                    <div class="timeline-line"></div>
+                    <article class="schedule-event exam-event" style="--start:2; --span:2">
+                      <strong>Fizika nazorat ishi</strong><span>10:00 - 11:30</span>
+                    </article>
+                    <article class="schedule-event lesson-event" style="--start:5; --span:1">
+                      <strong>Informatika</strong><span>13:00 - 14:00</span>
+                    </article>
+                  </div>
+                </div>
+
+                <div class="day-column weekend">
+                  <div class="day-heading"><span>Shan</span><strong>20</strong></div>
+                  <div class="day-timeline">
+                    <div class="timeline-line"></div>
+                    <article class="schedule-event task-event" style="--start:3; --span:2">
+                      <strong>Haftalik topshiriq</strong><span>11:00 - 12:30</span>
+                    </article>
+                  </div>
+                </div>
+
+                <div class="day-column weekend">
+                  <div class="day-heading"><span>Yak</span><strong>21</strong></div>
+                  <div class="day-timeline">
+                    <div class="timeline-line"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="month-grid" id="monthGrid" hidden>
+                <div class="month-weekdays">
+                  <span>Dush</span>
+                  <span>Sesh</span>
+                  <span>Chor</span>
+                  <span>Pays</span>
+                  <span>Juma</span>
+                  <span>Shan</span>
+                  <span>Yak</span>
+                </div>
+                <div class="month-days">
+                  <div class="month-day muted-day"><span>30</span></div>
+                  <div class="month-day muted-day"><span>1</span></div>
+                  <div class="month-day muted-day"><span>2</span></div>
+                  <div class="month-day muted-day"><span>3</span></div>
+                  <div class="month-day muted-day"><span>4</span></div>
+                  <div class="month-day muted-day"><span>5</span></div>
+                  <div class="month-day muted-day"><span>6</span></div>
+                  <div class="month-day"><span>7</span></div>
+                  <div class="month-day"><span>8</span></div>
+                  <div class="month-day"><span>9</span></div>
+                  <div class="month-day"><span>10</span></div>
+                  <div class="month-day"><span>11</span></div>
+                  <div class="month-day"><span>12</span></div>
+                  <div class="month-day"><span>13</span></div>
+                  <div class="month-day"><span>14</span></div>
+                  <div class="month-day today-month"><span>15</span><small class="month-event purple-event">Matematika</small></div>
+                  <div class="month-day"><span>16</span><small class="month-event orange-event">Matematika testi</small></div>
+                  <div class="month-day"><span>17</span><small class="month-event cyan-event">Algebra mashqlari</small></div>
+                  <div class="month-day"><span>18</span><small class="month-event purple-event">Kimyo</small></div>
+                  <div class="month-day"><span>19</span><small class="month-event orange-event">Fizika nazorati</small></div>
+                  <div class="month-day"><span>20</span><small class="month-event cyan-event">Haftalik vazifa</small></div>
+                  <div class="month-day"><span>21</span></div>
+                  <div class="month-day"><span>22</span></div>
+                  <div class="month-day"><span>23</span></div>
+                  <div class="month-day"><span>24</span></div>
+                  <div class="month-day"><span>25</span></div>
+                  <div class="month-day"><span>26</span></div>
+                  <div class="month-day"><span>27</span></div>
+                  <div class="month-day"><span>28</span></div>
+                  <div class="month-day"><span>29</span></div>
+                  <div class="month-day"><span>30</span></div>
+                  <div class="month-day"><span>31</span></div>
+                  <div class="month-day muted-day"><span>1</span></div>
+                  <div class="month-day muted-day"><span>2</span></div>
+                  <div class="month-day muted-day"><span>3</span></div>
+                </div>
+              </div>
+            </section>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="js/app.js"></script>
+  </body>
+</html>
